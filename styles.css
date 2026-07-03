@@ -1,0 +1,86 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: transparent;
+  font-family: 'Jersey 10', sans-serif;
+}
+
+#widget {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+#marco {
+  width: 100%;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}
+
+/* Frase (centrada, con tamaño dinámico) */
+#frase {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 75%;
+  text-align: center;
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 7cqw;
+  color: #5D4037;
+  line-height: 1.4;
+  text-shadow: 0.04em 0.04em 0.1em rgba(255,255,240,0.8);
+  pointer-events: none;
+  word-wrap: break-word;
+  max-height: 50%;
+  overflow-y: auto;
+  padding: 0.5cqw;
+}
+
+/* Botón "New Quote" (abajo, centrado) */
+#btnNueva {
+  position: absolute;
+  bottom: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Jersey 10', sans-serif;
+  font-size: 3cqw;
+  padding: 0.5cqw 2cqw;
+  background: #A5C8E4;
+  border: 2px solid #7BA3C9;
+  border-radius: 30px;
+  color: #4A3528;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 3px 0 #7BA3C9;
+  white-space: nowrap;
+  pointer-events: auto;
+  z-index: 6;
+}
+
+#btnNueva:hover {
+  transform: translateX(-50%) translateY(-2px);
+  box-shadow: 0 5px 0 #7BA3C9;
+}
+
+#btnNueva:active {
+  transform: translateX(-50%) translateY(2px);
+  box-shadow: 0 1px 0 #7BA3C9;
+}
+
+/* Ajustes para pantallas muy pequeñas */
+@container (max-width: 300px) {
+  #frase { font-size: 3.8cqw; top: 38%; }
+  #btnNueva { font-size: 2.8cqw; bottom: 10%; }
+}
